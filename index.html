@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dynamic Profile Card</title>
+
+</head>
+
+<body>
+
+  <!-- Profile Card -->
+  <div id="profileCard">
+
+    <img id="profileImage" src="https://placehold.co/100x100" />
+
+    <h2 id="profileName">John Doe</h2>
+
+    <p id="profileRole">Software Developer</p>
+
+    <p id="profileBio">
+      Passionate about coding and learning new technologies.
+    </p>
+
+    <button id="updateNameBtn">Update Name</button>
+    <button id="updateRoleBtn">Update Role</button>
+    <button id="toggleStatusBtn">Toggle Active Status</button>
+
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // Update Name
+    document.getElementById("updateNameBtn").addEventListener("click", function () {
+      let newName = prompt("Enter new name:");
+      if (newName) {
+        document.getElementById("profileName").textContent = newName;
+      }
+    });
+
+    // Update Role
+    document.getElementById("updateRoleBtn").addEventListener("click", function () {
+      let newRole = prompt("Enter new role:");
+      if (newRole) {
+        document.getElementById("profileRole").textContent = newRole;
+      }
+    });
+
+    // Toggle Active Status
+    document.getElementById("toggleStatusBtn").addEventListener("click", function () {
+      document.getElementById("profileCard").classList.toggle("active-status");
+    });
+  </script>
+  
+  <style>
+    /* Default card style */
+    #profileCard {
+      width: 300px;
+      padding: 20px;
+      border-radius: 12px;
+      background-color: #f2f2f2;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      transition: 0.3s;
+    }
+
+    /* Active status style */
+    .active-status {
+      background-color: lightgreen;
+      border: 2px solid green;
+    }
+
+    img {
+      border-radius: 50%;
+    }
+
+    button {
+      margin: 5px;
+      padding: 8px;
+      cursor: pointer;
+    }
+  </style>
+
+</body>
+</html>
